@@ -1,0 +1,49 @@
+{
+  "name": "@generaloutsource/ksef-pdf-preview",
+  "version": "0.1.0",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "description": "Podgląd PDF faktur KSeF (FA1/FA2/FA3/FA_RR) i UPO. API dla Angulara + web component <ksef-pdf-preview> dla czystego HTML. Wrapper na oficjalny generator MF (CIRFMF/ksef-pdf-generator).",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "./dist/element.js"
+  ],
+  "files": [
+    "dist"
+  ],
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./element": {
+      "types": "./dist/element.d.ts",
+      "import": "./dist/element.js"
+    }
+  },
+  "scripts": {
+    "build": "vite build",
+    "prepublishOnly": "npm run build",
+    "update:generator": "bash scripts/update-generator.sh",
+    "example": "vite serve examples/html"
+  },
+  "keywords": [
+    "ksef",
+    "faktura",
+    "pdf",
+    "upo",
+    "web-component",
+    "angular"
+  ],
+  "devDependencies": {
+    "@akmf/ksef-fe-invoice-converter": "file:./vendor/generator",
+    "typescript": "^5.8.3",
+    "vite": "^7.0.6",
+    "vite-plugin-dts": "^4.5.4"
+  }
+}

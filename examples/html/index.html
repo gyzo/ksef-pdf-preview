@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ksef-pdf-preview — przykład HTML</title>
+    <style>
+      body { font: 15px/1.5 system-ui, sans-serif; margin: 0; color: #1a1a1a; }
+      header { padding: 1rem 1.25rem; border-bottom: 1px solid #e5e5e5; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+      h1 { font-size: 1rem; margin: 0; }
+      .controls { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+      button, label.file { padding: .45rem .8rem; border: 1px solid #ccc; border-radius: 6px; background: #f7f7f7; cursor: pointer; font: inherit; }
+      ksef-pdf-preview { height: calc(100vh - 64px); border-top: 1px solid #eee; }
+      #log { font-size: .8rem; color: #666; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>ksef-pdf-preview</h1>
+      <div class="controls">
+        <button id="sample-invoice">Załaduj przykładową fakturę (FA3)</button>
+        <button id="sample-upo">Załaduj przykładowe UPO</button>
+        <label class="file">
+          Wybierz plik XML…
+          <input id="file" type="file" accept=".xml,text/xml" hidden />
+        </label>
+        <span id="log"></span>
+      </div>
+    </header>
+
+    <!-- Drop-in podgląd. Atrybuty można ustawić deklaratywnie. -->
+    <ksef-pdf-preview id="preview" nr-ksef="5260001234-PODGLĄD" watermark="PODGLĄD"></ksef-pdf-preview>
+
+    <!-- Jedyne, czego potrzebuje HTML: import wejścia ./element.
+         W realu z CDN: <script type="module" src="https://cdn.jsdelivr.net/npm/@generaloutsource/ksef-pdf-preview/dist/element.js"></script> -->
+    <script type="module" src="../../dist/element.js"></script>
+
+    <script type="module">
+      const preview = document.getElementById('preview');
+      const log = document.getElementById('log');
+
+      preview.addEventListener('loading', () => (log.textContent = 'Generowanie…'));
+      preview.addEventListener('rendered', () => (log.textContent = 'Gotowe ✓'));
+      preview.addEventListener('error', (e) => (log.textContent = 'Błąd: ' + (e.detail?.error?.message ?? e.detail?.error)));
+
+      async function loadSample(path, type) {
+        preview.type = type;
+        preview.xml = await (await fetch(path)).text();
+      }
+
+      document.getElementById('sample-invoice').onclick = () => loadSample('./sample/invoice.xml', 'invoice');
+      document.getElementById('sample-upo').onclick = () => loadSample('./sample/upo.xml', 'upo');
+      document.getElementById('file').onchange = (e) => {
+        preview.type = 'invoice';
+        preview.file = e.target.files[0];
+      };
+    </script>
+  </body>
+</html>

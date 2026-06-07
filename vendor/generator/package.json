@@ -1,0 +1,17 @@
+{
+  "name": "@akmf/ksef-fe-invoice-converter",
+  "version": "1.1.16-HF1",
+  "description": "Vendored build of the official MF KSeF PDF generator (CIRFMF/ksef-pdf-generator). Do not edit by hand — regenerate via scripts/update-generator.sh.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./ksef-fe-invoice-converter.umd.cjs",
+  "module": "./ksef-fe-invoice-converter.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./ksef-fe-invoice-converter.js",
+      "require": "./ksef-fe-invoice-converter.umd.cjs"
+    }
+  }
+}
